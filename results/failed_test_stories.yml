@@ -1,0 +1,38 @@
+version: "3.1"
+stories:
+- story: Direct resource query with both entities (.\tests\test_stories.yml)
+  steps:
+  - intent: ask_resource  # predicted: ask_resource: I want a [video](resource_type) on [NLP]{"entity": "resource_topic", "value": "nlp"}
+  - action: query_resource  # predicted: utter_ask_type
+- story: Ask an FAQ (.\tests\test_stories.yml)
+  steps:
+  - intent: faq  # predicted: faq: What is [Rasa]{"entity": "resource_topic", "value": "rasa"}?
+  - action: utter_faq
+- story: Out of scope message (.\tests\test_stories.yml)
+  steps:
+  - intent: out_of_scope  # predicted: ask_resource: What's the weather in Tokyo?
+  - action: utter_out_of_scope
+- story: Ask for book on ML (.\tests\test_stories.yml)
+  steps:
+  - intent: ask_resource  # predicted: ask_resource: I want a [book](resource_type) on [machine learning]{"entity": "resource_topic", "value": "ml"}
+  - action: utter_ask_type
+  - intent: inform  # predicted: inform: I want a [book](resource_type)
+  - action: query_resource  # predicted: action_default_fallback after action_unlikely_intent
+  - intent: inform
+  - action: query_resource  # predicted: action_default_fallback after action_unlikely_intent
+- story: Missing topic, then provide it (.\tests\test_stories.yml)
+  steps:
+  - intent: ask_resource  # predicted: inform: I need a [course](resource_type)
+  - action: utter_ask_type
+  - intent: inform  # predicted: inform: I want a [course](resource_type)
+  - action: query_resource  # predicted: action_default_fallback after action_unlikely_intent
+  - intent: inform  # predicted: ask_resource: about [NLP]{"entity": "resource_topic", "value": "nlp"}
+  - action: query_resource  # predicted: action_default_fallback after action_unlikely_intent
+- story: Missing type, then provide it (.\tests\test_stories.yml)
+  steps:
+  - intent: ask_resource  # predicted: ask_resource: I want something on deep [learning](resource_topic)
+  - action: utter_ask_type
+  - intent: inform  # predicted: ask_resource: deep [learning](resource_topic)
+  - action: query_resource  # predicted: action_default_fallback after action_unlikely_intent
+  - intent: inform  # predicted: ask_resource: show me a [book](resource_type)
+  - action: query_resource  # predicted: action_default_fallback after action_unlikely_intent

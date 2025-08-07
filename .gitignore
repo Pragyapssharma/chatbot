@@ -1,0 +1,70 @@
+# 🔐 Environment files
+.env
+.env.*
+
+# 🐍 Python artifacts
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+*.pyc
+*.egg-info/
+*.egg
+*.log
+
+# 📦 Virtual environments
+venv/
+env/
+.venv/
+ENV/
+
+# 📁 IDE/editor configs
+.vscode/
+.idea/
+*.swp
+
+# 🐳 Docker
+*.pid
+*.sock
+docker-compose.override.yml
+logs/
+*.log
+
+# 📦 Rasa
+models/
+.rasa/
+.rasa_cache/
+rasa.log
+actions.log
+
+# 📄 Database
+pgdata/
+*.db
+
+# 📸 Screenshots or media
+screenshots/
+*.png
+*.jpg
+*.jpeg
+*.gif
+
+# 🧪 Test artifacts
+htmlcov/
+coverage.xml
+.cache/
+pytest_cache/
+nosetests.xml
+*.cover
+*.coverage
+
+# 🗃️ OS-specific
+.DS_Store
+Thumbs.db
+
+# 📜 Misc
+*.bak
+*.tmp
+*.out
+*.old
+*.orig
+*.rej

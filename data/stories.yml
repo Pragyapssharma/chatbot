@@ -1,0 +1,141 @@
+version: "3.1"
+
+stories:
+- story: greeting
+  steps:
+  - intent: greet
+  - action: utter_greet
+
+- story: tell about bot
+  steps:
+  - intent: botchallenge
+  - action: utter_iamabot
+
+- story: thank you
+  steps:
+  - intent: thank
+  - action: utter_thank
+  - intent: goodbye
+  - action: utter_goodbye
+
+- story: asking for resource (query)
+  steps:
+  - intent: ask_resource
+  - action: utter_ask_type
+
+
+- story: interactive_story_1
+  steps:
+   - intent: ask_resource
+     entities:
+     - ml: ml
+   - action: utter_ask_type
+   - intent: inform
+     entities:
+     - resource_type: book
+   - slot_was_set:
+     - resource_type: book
+   - action: query_resource
+
+- story: interactive_story_2
+  steps:
+   - intent: greet
+   - action: utter_greet
+   - intent: faq
+   - action: utter_faq
+   - intent: greet
+
+- story: ask for book on machine learning
+  steps:
+    - intent: ask_resource
+    - action: utter_ask_type
+    - intent: inform
+      entities:
+        - resource_type: "book"
+        - resource_topic: "ml"
+    - action: query_resource
+
+- story: asking for resource with missing information
+  steps:
+    - intent: ask_resource
+    - action: utter_ask_type
+    - intent: inform
+      entities:
+        - resource_type: "book"
+    - action: query_resource
+    - intent: inform
+      entities:
+        - resource_topic: "ml"
+    - action: query_resource
+
+- story: asking for resource missing type
+  steps:
+    - intent: ask_resource
+    - action: utter_ask_type
+    - intent: inform
+      entities:
+        - resource_topic: "nlp"
+    - action: query_resource
+    - intent: inform
+      entities:
+        - resource_type: "course"
+    - action: query_resource
+
+- story: book query story
+  steps:
+    - intent: ask_resource
+    - action: query_resource
+
+
+- story: missing topic then provide it
+  steps:
+    - intent: ask_resource
+    - action: utter_ask_type
+    - intent: inform
+      entities:
+        - resource_type: "book"
+    - action: query_resource
+    - intent: inform
+      entities:
+        - resource_topic: "nlp"
+    - action: query_resource
+
+- story: missing type then provide it
+  steps:
+    - intent: ask_resource
+    - action: utter_ask_type
+    - intent: inform
+      entities:
+        - resource_topic: "ml"
+    - action: query_resource
+    - intent: inform
+      entities:
+        - resource_type: "course"
+    - action: query_resource
+
+- story: faq interaction
+  steps:
+    - intent: faq
+    - action: utter_faq
+
+- story: query resource path
+  steps:
+  - intent: greet
+  - action: utter_greet
+  - intent: query_resource
+  - action: utter_ask_type
+
+- story: query without greet
+  steps:
+  - intent: query_resource
+  - action: utter_ask_type
+
+- story: goodbye path
+  steps:
+  - intent: goodbye
+  - action: utter_goodbye
+
+- story: Asking for a resource without form
+  steps:
+    - intent: ask_resource
+    - action: query_resource

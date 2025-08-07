@@ -1,0 +1,75 @@
+version: "3.9"
+
+services:
+  chatbot:
+    build: .
+    container_name: rasa-chatbot
+    command: ["/app/start.sh", "rasa"]
+    ports:
+      - "5005:5005"
+    depends_on:
+      - actions
+    volumes:
+      - ./models:/app/models
+    environment:
+      - DB_HOST=${DB_HOST}
+      - DB_PORT=${DB_PORT}
+      - DB_USER=${DB_USER}
+      - DB_PASSWORD=${DB_PASSWORD}
+      - DB_NAME=${DB_NAME}
+    restart: always
+    env_file:
+      - .env
+    healthcheck:
+      test: ["CMD-SHELL", "curl -f http://localhost:5005/status || exit 1"]
+      interval: 30s
+      retries: 5
+      start_period: 5s
+      timeout: 10s
+
+  actions:
+    build: .
+    container_name: rasa-actions
+    command: ["/app/start.sh", "actions"]
+    ports:
+      - "5055:5055"
+    volumes:
+      - .:/app
+    restart: always
+    env_file:
+      - .env
+
+  flask:
+    build: .
+    container_name: rasa-flask
+    command: ["/app/start.sh", "flask"]
+    ports:
+      - "3000:3000"
+    depends_on:
+      chatbot:
+        condition: service_healthy
+    restart: always
+    env_file:
+      - .env
+    healthcheck:
+      test: [ "CMD", "curl", "-f", "http://localhost:3000/" ]
+      interval: 30s
+      retries: 5
+      start_period: 5s
+      timeout: 10s
+
+  database:
+    image: postgres:14
+    container_name: postgres-db
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_USER: ${DB_USER}
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: ${DB_NAME}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: always
+
+volumes:
+  pgdata:

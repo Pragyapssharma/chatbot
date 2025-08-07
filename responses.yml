@@ -1,0 +1,73 @@
+version: "3.1"
+responses:
+
+  # Greetings
+  utter_greet:
+    - text: "Hello! How can I help you today?"
+    - text: "Hi there! Looking for some learning resources?"
+    - text: "Hey! What can I do for you?"
+
+  # Goodbye
+  utter_goodbye:
+    - text: "Goodbye! Have a great day!"
+    - text: "See you later!"
+    - text: "Bye! Come back anytime."
+
+  # Thanks
+  utter_thank:
+    - text: "You're welcome!"
+    - text: "No problem, happy to help!"
+    - text: "Glad I could assist you."
+
+  # About the bot
+  utter_iamabot:
+    - text: "I am a bot, powered by Rasa to help you find learning resources."
+
+  # FAQs
+  utter_faq:
+    - text: "That's a great question! Here's some info that might help."
+
+  utter_faq/ask_rasa:
+    - text: "Rasa is an open source conversational AI framework. You can check out their free beginner Udemy course (https://www.udemy.com/course/rasa-for-beginners/) or the Rasa Masterclass (https://info.rasa.com/masterclass)."
+
+  utter_faq/ask_mentor:
+    - text: "I don't have capacity to mentor right now, but you can try asking on Rasa or Kaggle forums."
+
+  utter_faq/ask_kaggle:
+    - text: "For Kaggle questions, the Kaggle forums (https://www.kaggle.com/discussion) are a great place to start."
+
+  utter_faq/ask_r_vs_python:
+    - text: "I prefer R for statistical modeling and visualization, but Python is great for general machine learning and data science."
+
+  # Out of scope handling
+  utter_out_of_scope:
+    - text: "Sorry, I can't help with that. Try asking about Machine Learning, NLP, or learning resources."
+
+  # Form slot requests (automatic slot asking for form filling)
+  utter_ask_resource_type:
+    - text: "What type of resource are you looking for? Book, course, or video?"
+    - text: "Please specify the resource type: Book, course, or video?"
+    - buttons:
+      - title: "Book"
+        payload: '/inform{"resource_type":"book"}'
+      - title: "Course"
+        payload: '/inform{"resource_type":"course"}'
+      - title: "Video"
+        payload: '/inform{"resource_type":"video"}'
+
+  utter_ask_resource_topic:
+    - text: "What topic are you interested in?"
+    - text: "Please tell me the topic you want to learn about."
+
+  # Additional helpful responses
+  utter_ask_for_clarification:
+    - text: "Could you please clarify your request?"
+
+  # Response when query_resource action returns results (optional, depends on your action)
+  utter_resource_results:
+    - text: "Here are some resources I found on {resource_topic} in the form of {resource_type}."
+
+  # When no results found
+  utter_no_resource_found:
+    - text: "Sorry, I couldn't find any {resource_type} on {resource_topic}. Could you try something else?"
+

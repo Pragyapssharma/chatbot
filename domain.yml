@@ -1,0 +1,106 @@
+version: "3.1"
+
+intents:
+  - greet
+  - goodbye
+  - affirm
+  - deny
+  - mood_great
+  - mood_unhappy
+  - botchallenge
+  - thank
+  - faq
+  - ask_resource
+  - inform
+  - out_of_scope
+  - query_resource
+
+
+entities:
+  - resource_type
+  - resource_topic
+
+
+responses:
+  utter_greet:
+    - text: "Hello! How can I help you?"
+    - text: "Hi there! Looking for a learning resource?"
+    - text: Hello, How can I help you?
+
+  utter_goodbye:
+    - text: "Bye! Have a great day!"
+    - text: "See you soon!"
+
+  utter_thank:
+    - text: "You're welcome!"
+    - text: "No problem! It was my pleasure to assist you."
+    - text: You are welcome! It was my pleasure to assist you
+
+  utter_iamabot:
+    - text: "I am a bot, powered by Rasa."
+
+  utter_faq:
+    - text: "That's a great question. Let me try to help you with that."
+  utter_ask_resource_type:
+    - text: "What type of resource are you looking for?"
+  utter_ask_type:
+    - text: "What type of resource are you looking for? Book, course or video?"
+      buttons:
+        - title: "book"
+          payload: /inform{"resource_type":"Books"}
+        - title: "video"
+          payload: /inform{"resource_type":"Videos"}
+  utter_faq/ask_rasa:
+    - text: Rasa is a software company that builds (mostly) free or open source tools to help make, maintain and improve chatbots. There's a free Udemy course for getting started with Rasa (https://www.udemy.com/course/rasa-for-beginners/) or you can check out the Rasa Masterclass (https://info.rasa.com/masterclass)
+  utter_faq/ask_mentor:
+    - text: I don't have capacity to take on any mentees right now, sorry. If you have a quick question you can reach out ot me on Twitter (@rctatman) or ask on the Rasa or Kaggle forums.
+  utter_faq/ask_kaggle:
+    - text: The best place for questions about Kaggle is the Kaggle forums (https://www.kaggle.com/discussion) or you could try KaggleNoobs (https://www.kaggle.com/getting-started/20577)
+  utter_faq/ask_r_vs_python:
+    - text: I prefer R when working with tabular data, doing statistical modelling or visualization. Otherwise, I'll generally use Python.
+  utter_out_of_scope:
+    - text: I'm sorry, this FAQ bot can't handle that input. Try asking about Machine Learning or NLP.
+
+slots:
+  resource_type:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: resource_type
+
+
+  resource_topic:
+    type: text
+    influence_conversation: true
+    mappings:
+      - type: from_entity
+        entity: resource_topic
+
+
+
+forms:
+  resource_form:
+    required_slots:
+      - resource_type
+      - resource_topic
+
+
+actions:
+  - query_resource
+  - query_resource_type
+  - utter_greet
+  - utter_goodbye
+  - utter_thank
+  - utter_iamabot
+  - utter_out_of_scope
+  - utter_ask_type
+  - utter_ask_resource_type
+  - utter_ask_resource_topic
+  - utter_ask_for_clarification
+  - utter_resource_results
+  - utter_no_resource_found
+
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true

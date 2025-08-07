@@ -1,0 +1,188 @@
+[
+  {
+    "text": "I want a book",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "resource_type",
+        "start": 9,
+        "end": 13,
+        "confidence_entity": 0.9246556162834167,
+        "value": "book",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "book on ML",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "resource_type",
+        "start": 0,
+        "end": 4,
+        "confidence_entity": 0.6174514293670654,
+        "value": "book",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "videos",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "resource_type",
+        "start": 0,
+        "end": 6,
+        "confidence_entity": 0.7096359729766846,
+        "value": "video",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "resource type is course",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "resource_type",
+        "start": 17,
+        "end": 23,
+        "confidence_entity": 0.654974639415741,
+        "value": "course",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "ML",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "resource_topic",
+        "start": 0,
+        "end": 2,
+        "confidence_entity": 0.5106905102729797,
+        "value": "ml",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "I want to learn ML",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "resource_topic",
+        "start": 16,
+        "end": 18,
+        "confidence_entity": 0.8791362047195435,
+        "value": "ml",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Do you have any NLP books?",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "resource_topic",
+        "start": 16,
+        "end": 19,
+        "confidence_entity": 0.5609880685806274,
+        "value": "nlp",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "resource_type",
+        "start": 20,
+        "end": 25,
+        "confidence_entity": 0.5972513556480408,
+        "value": "book",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "I need a course on deep learning",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "resource_type",
+        "start": 9,
+        "end": 15,
+        "confidence_entity": 0.810150682926178,
+        "value": "course",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "resource_topic",
+        "start": 19,
+        "end": 32,
+        "confidence_entity": 0.5119396448135376,
+        "value": "deep learning",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  },
+  {
+    "text": "Show me some videos about AI",
+    "entities": [],
+    "predicted_entities": [
+      {
+        "entity": "resource_type",
+        "start": 13,
+        "end": 19,
+        "confidence_entity": 0.7014760971069336,
+        "value": "video",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      },
+      {
+        "entity": "resource_topic",
+        "start": 26,
+        "end": 28,
+        "confidence_entity": 0.7115904092788696,
+        "value": "ml",
+        "extractor": "DIETClassifier",
+        "processors": [
+          "EntitySynonymMapper"
+        ]
+      }
+    ]
+  }
+]

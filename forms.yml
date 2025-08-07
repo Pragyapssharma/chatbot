@@ -1,0 +1,17 @@
+version: '3.1'
+config:
+  store_entities_as_slots: true
+session_config:
+  session_expiration_time: 60
+  carry_over_slots_to_new_session: true
+intents: []
+entities: []
+slots: {}
+responses: {}
+actions: []
+forms:
+  resource_form:
+    required_slots:
+      - resource_type
+      - resource_topic
+e2e_actions: []

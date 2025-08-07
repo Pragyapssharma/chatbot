@@ -1,0 +1,35 @@
+{
+  "resource_topic": {
+    "precision": 0.88,
+    "recall": 1.0,
+    "f1-score": 0.9361702127659575,
+    "support": 44,
+    "confused_with": {}
+  },
+  "resource_type": {
+    "precision": 0.8,
+    "recall": 1.0,
+    "f1-score": 0.888888888888889,
+    "support": 28,
+    "confused_with": {}
+  },
+  "micro avg": {
+    "precision": 0.8470588235294118,
+    "recall": 1.0,
+    "f1-score": 0.9171974522292993,
+    "support": 72
+  },
+  "macro avg": {
+    "precision": 0.8400000000000001,
+    "recall": 1.0,
+    "f1-score": 0.9125295508274232,
+    "support": 72
+  },
+  "weighted avg": {
+    "precision": 0.8488888888888889,
+    "recall": 1.0,
+    "f1-score": 0.9177830312582085,
+    "support": 72
+  },
+  "accuracy": 0.9739478957915831
+}

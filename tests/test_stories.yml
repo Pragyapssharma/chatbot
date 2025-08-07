@@ -1,0 +1,126 @@
+version: "3.1"
+stories:
+
+- story: test greet
+  steps:
+    - intent: greet
+    - action: utter_greet
+
+# ✅ Greet and goodbye
+- story: User greets and says goodbye
+  steps:
+    - user: |
+        hi
+      intent: greet
+    - action: utter_greet
+    - user: |
+        bye
+      intent: goodbye
+    - action: utter_goodbye
+
+# ✅ Bot challenge
+- story: Bot challenge
+  steps:
+    - user: |
+        are you a bot?
+      intent: botchallenge
+    - action: utter_iamabot
+
+# ✅ Thank and goodbye
+- story: User thanks and says goodbye
+  steps:
+    - user: |
+        thanks a lot
+      intent: thank
+    - action: utter_thank
+    - user: |
+        bye
+      intent: goodbye
+    - action: utter_goodbye
+
+# ✅ FAQ response
+- story: Ask an FAQ
+  steps:
+    - user: |
+        What is Rasa?
+      intent: faq
+    - action: utter_faq
+
+# ✅ Out of scope query
+- story: Out of scope message
+  steps:
+    - user: |
+        What's the weather in Tokyo?
+      intent: out_of_scope
+    - action: utter_out_of_scope
+
+# ✅ Asking for resource (complete info)
+- story: Ask for book on ML
+  steps:
+    - user: |
+        I want a book on machine learning
+      intent: ask_resource
+    - action: utter_ask_type
+    - user: |
+        I want a book
+      intent: inform
+      entities:
+        - resource_type: book
+    - action: query_resource
+    - user: |
+        topic is ML
+      intent: inform
+      entities:
+        - resource_topic: ml
+    - action: query_resource
+
+# ✅ Asking for resource (missing topic first)
+- story: Missing topic, then provide it
+  steps:
+    - user: |
+        I need a course
+      intent: ask_resource
+    - action: utter_ask_type
+    - user: |
+        I want a course
+      intent: inform
+      entities:
+        - resource_type: course
+    - action: query_resource
+    - user: |
+        about NLP
+      intent: inform
+      entities:
+        - resource_topic: nlp
+    - action: query_resource
+
+# ✅ Asking for resource (missing type first)
+- story: Missing type, then provide it
+  steps:
+    - user: |
+        I want something on deep learning
+      intent: ask_resource
+    - action: utter_ask_type
+    - user: |
+        deep learning
+      intent: inform
+      entities:
+        - resource_topic: deep learning
+    - action: query_resource
+    - user: |
+        show me a book
+      intent: inform
+      entities:
+        - resource_type: book
+    - action: query_resource
+
+# ✅ Direct query resource (no ask_type)
+- story: Direct resource query with both entities
+  steps:
+    - user: |
+        I want a video on NLP
+      intent: ask_resource
+      entities:
+        - resource_type: video
+        - resource_topic: nlp
+    - action: query_resource
